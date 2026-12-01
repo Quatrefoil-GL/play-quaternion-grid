@@ -549,7 +549,7 @@
               true @*store
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :js-ffi :state)
+          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :js-ffi :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             when dev? (load-console-formatter!) (println "|Run in dev mode")
@@ -582,7 +582,7 @@
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if
-              not $ nil? build-errors
+              not $ js-nullish? build-errors
               hud! |error build-errors
               do (hud! |ok~ nil) (clear-cache!)
                 when (mobile?) (clear-control-loop!) (handle-control-events)
