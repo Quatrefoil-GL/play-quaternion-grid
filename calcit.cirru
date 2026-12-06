@@ -552,7 +552,7 @@
           :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :js-ffi :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
-            when dev? (load-console-formatter!) (println "|Run in dev mode")
+            when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
             inject-tree-methods
             set-perspective-camera! $ {} (:fov 40) (:near 0.1) (:far 100)
               :position $ [] 0 0 8
@@ -564,7 +564,7 @@
               init-renderer! canvas-el $ {} $ :background 0x110022
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)
-            set! js/window.onkeydown handle-key-event
+            calcit.js/set! js/window.onkeydown handle-key-event
             render-control!
             handle-control-events
             init-controls!
@@ -575,7 +575,7 @@
         'mobile? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn mobile? ()
             let
-                detector $ js-cast (new mobile-detect js/window.navigator.userAgent) 'app.main/MobileDetectHost
+                detector $ js-cast (calcit.js/new mobile-detect js/window.navigator.userAgent) 'app.main/MobileDetectHost
               js-present? $ detector .mobile?
           :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
@@ -589,7 +589,7 @@
                 remove-watch! *store :changes
                 add-watch! *store :changes $ fn (store prev) (render-app!)
                 render-app!
-                set! js/window.onkeydown handle-key-event
+                calcit.js/set! js/window.onkeydown handle-key-event
                 println "|Code updated."
             , &unit
           :examples $ []
