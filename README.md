@@ -3,9 +3,9 @@ Play Quaternion Grid
 
 四元数乘法变换可视化。Demo: http://r.tiye.me/Quatrefoil-GL/play-quaternion-grid/
 
-### Calcit 0.60.1 使用说明
+### Calcit 0.61.0 使用说明
 
-使用配对的正式 Calcit CLI 和 `@calcit/procs` 0.60.1（setup-calcit v1.5.2、caps 0.1.2）。源码与依赖版本无需改动；已通过 strict 校验与前端构建，本次未重新进行浏览器验收。
+使用配对的正式 Calcit CLI 和 `@calcit/procs` 0.61.0（setup-calcit v1.5.2、caps 0.1.2）。已通过 strict 校验与前端构建，本次未重新进行浏览器验收。
 
 ### Calcit 0.58.2 使用说明
 
