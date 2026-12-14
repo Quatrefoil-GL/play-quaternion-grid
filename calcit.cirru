@@ -65,9 +65,7 @@
                     :scale $ [] scaled scaled scaled
                     :position $ [] -0.5 1.2 -0.6
                   comp-tabs tab $ fn (t d!)
-                    hint-fn $ Fn Tag
-                      Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                      -> Unit
+                    hint-fn $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :tab t
                   match tab
                     :grid $ comp-grid-play $ read-control-branch store :grid-play
@@ -91,7 +89,7 @@
                   ; point-light $ {} (:color 0xffffff) (:intensity 5) (:distance 200)
                     :position $ [] 0 60 0
           :examples $ []
-          :schema $ quote $ Fn ControlTree (-> quatrefoil.schema/Component) (:features :js-ffi)
+          :schema $ quote $ Fn ControlTree (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
         'comp-field-play $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn comp-field-play (states)
             let
@@ -115,9 +113,7 @@
                       :position $ [] 40 10 0
                       :bound $ [] 0 100
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :times v
                   comp-value
                     {} (:speed 0.05) (:color 0xccaaff) (:show-text? true) (:label |x)
@@ -127,9 +123,7 @@
                       :position $ [] 20 10 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ [] v
                         (last a) .unwrap
                   comp-value
@@ -140,25 +134,21 @@
                       :position $ [] 28 10 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ []
                           first a
                           , .unwrap
                         , v
                   comp-value
                     {} (:speed 0.02) (:color 0xccaaff) (:show-text? true) (:label |angle)
-                      :value $ js/Math.atan2
+                      :value $ js-ffi.contract/expect-number |Math.atan2 $ js/Math.atan2
                           nth a 1
                           , .unwrap
                         (nth a 0) .unwrap
                       :position $ [] 30 20 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       let
                           length $ q-length q
                         d! cursor $ assoc state :a $ []
@@ -176,7 +166,7 @@
                         :position $ q-position $ rotate-times (:position p) q times
                         :material $ assoc material-object :color $ :color p
           :examples $ []
-          :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :js-ffi)
+          :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
         'comp-grid-play $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn comp-grid-play (states)
             let
@@ -205,25 +195,19 @@
                       {} (:value a) (:position left-p) (:speed 0.6) (:color 0xccaaff) (:show-text? true)
                         :bound $ [] 0 20
                       fn (v d!)
-                        hint-fn $ Fn Number
-                          Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                          -> Unit
+                        hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                         d! cursor $ assoc state :a v
                     comp-value
                       {} (:value b) (:position right-p) (:speed 0.001) (:color 0xccaaff) (:show-text? true) (:fract-length 4)
                         :bound $ [] 0 1
                       fn (v d!)
-                        hint-fn $ Fn Number
-                          Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                          -> Unit
+                        hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                         d! cursor $ assoc state :b v
                     comp-value
                       {} (:value c) (:position y-p) (:speed 0.6) (:color 0xccaaff) (:show-text? true)
                         :bound $ [] 0 20
                       fn (v d!)
-                        hint-fn $ Fn Number
-                          Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                          -> Unit
+                        hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                         d! cursor $ assoc state :c v
                     sphere $ {} (:radius 1)
                       :position $ [] 0 0 0
@@ -265,7 +249,7 @@
                                   :scale $ [] 1 1 1
                                   :material $ assoc material-mesh-line :color $ hslx (* level 60) 50 60
           :examples $ []
-          :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :js-ffi)
+          :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
         'comp-tabs $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn comp-tabs (selected-tab on-change)
             quatrefoil.alias/create-element :group
@@ -281,10 +265,8 @@
                         :opacity 1
                         :transparent true
                       :event $ {} $ :click
-                        fn (e d!)
-                          hint-fn $ Fn js-ffi.browser/MouseEventHost
-                            Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                            -> Unit
+                        EventHandler :click $ fn (e d!)
+                          hint-fn $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                           on-change tab d!
                     text $ {}
                       :text $ str tab
@@ -294,9 +276,7 @@
                       :depth 0.1
           :examples $ []
           :schema $ quote $ Fn Tag
-            Fn Tag
-              Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-              -> Unit
+            Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
             -> quatrefoil.schema/Shape
             :features :js-ffi
         'comp-trail-play $ %{} 'CodeEntry (:doc |)
@@ -322,9 +302,7 @@
                       :position $ [] 40 10 0
                       :bound $ [] 0 100
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :times v
                   comp-value
                     {} (:speed 0.05) (:color 0xccaaff) (:show-text? true) (:label |x)
@@ -334,9 +312,7 @@
                       :position $ [] 20 10 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ [] v
                         (last a) .unwrap
                   comp-value
@@ -347,25 +323,21 @@
                       :position $ [] 28 10 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ []
                           first a
                           , .unwrap
                         , v
                   comp-value
                     {} (:speed 0.02) (:color 0xccaaff) (:show-text? true) (:label |angle)
-                      :value $ js/Math.atan2
+                      :value $ js-ffi.contract/expect-number |Math.atan2 $ js/Math.atan2
                           nth a 1
                           , .unwrap
                         (nth a 0) .unwrap
                       :position $ [] 30 20 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag GridControlValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       let
                           length $ q-length q
                         d! cursor $ assoc state :a $ []
@@ -388,7 +360,7 @@
                           :material $ merge material-mesh-line $ {}
                             :color $ :color p
           :examples $ []
-          :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :js-ffi)
+          :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
         'empty-control-tree $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def empty-control-tree
             ControlTree :children ({}) :data None
@@ -510,6 +482,7 @@
             quatrefoil.core :refer $ defcomp hslx
             quatrefoil.comp.control :refer $ comp-value comp-value-2d
             quaternion.core :refer $ &q* q* q-length quaternion
+            quatrefoil.schema :refer $ EventHandler
     'app.config $ %{} 'FileEntry
       :defs $ {} $ 'dev?
         %{} 'CodeEntry (:doc |)
@@ -553,15 +526,15 @@
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
-            inject-tree-methods
+            (js-cast inject_tree_methods (Fn (-> Unit)))
             set-perspective-camera! $ {} (:fov 40) (:near 0.1) (:far 100)
               :position $ [] 0 0 8
               :aspect $ / (viewport-width) (viewport-height)
             let
-                canvas-el $
-                  query-selector |canvas
-                  , .unwrap
-              init-renderer! canvas-el $ {} $ :background 0x110022
+                canvas-el $ js/document.querySelector |canvas
+              if (js-present? canvas-el)
+                init-renderer! canvas-el $ {} $ :background 0x110022
+                , &unit
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
@@ -581,16 +554,18 @@
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if
-              not $ js-nullish? build-errors
-              hud! |error build-errors
-              do (hud! |ok~ nil) (clear-cache!)
-                when (mobile?) (clear-control-loop!) (handle-control-events)
-                remove-watch! *store :changes
-                add-watch! *store :changes $ fn (store prev) (render-app!)
-                render-app!
-                calcit.js/set! js/window.onkeydown handle-key-event
-                println "|Code updated."
+            let
+                hud-fn $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
+              if
+                not $ js-nullish? build-errors
+                hud-fn |error build-errors
+                do (hud-fn |ok~ nil) (clear-cache!)
+                  when (mobile?) (clear-control-loop!) (handle-control-events)
+                  remove-watch! *store :changes
+                  add-watch! *store :changes $ fn (store prev) (render-app!)
+                  render-app!
+                  calcit.js/set! js/window.onkeydown handle-key-event
+                  println "|Code updated."
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -613,7 +588,7 @@
             app.config :refer $ dev?
             js-ffi.browser :refer $ viewport-width viewport-height query-selector
             app.updater :refer $ updater
-            |@quatrefoil/utils :refer $ inject-tree-methods
+            |@quatrefoil/utils :refer $ inject_tree_methods
     'app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
         %{} 'CodeEntry (:doc |)
