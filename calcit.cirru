@@ -65,7 +65,7 @@
                     :scale $ [] scaled scaled scaled
                     :position $ [] -0.5 1.2 -0.6
                   comp-tabs tab $ fn (t d!)
-                    hint-fn $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :tab t
                   match tab
                     :grid $ comp-grid-play $ read-control-branch store :grid-play
@@ -113,7 +113,7 @@
                       :position $ [] 40 10 0
                       :bound $ [] 0 100
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :times v
                   comp-value
                     {} (:speed 0.05) (:color 0xccaaff) (:show-text? true) (:label |x)
@@ -123,7 +123,7 @@
                       :position $ [] 20 10 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ [] v
                         (last a) .unwrap
                   comp-value
@@ -134,7 +134,7 @@
                       :position $ [] 28 10 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ []
                           first a
                           , .unwrap
@@ -148,7 +148,7 @@
                       :position $ [] 30 20 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       let
                           length $ q-length q
                         d! cursor $ assoc state :a $ []
@@ -195,19 +195,19 @@
                       {} (:value a) (:position left-p) (:speed 0.6) (:color 0xccaaff) (:show-text? true)
                         :bound $ [] 0 20
                       fn (v d!)
-                        hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                        fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                         d! cursor $ assoc state :a v
                     comp-value
                       {} (:value b) (:position right-p) (:speed 0.001) (:color 0xccaaff) (:show-text? true) (:fract-length 4)
                         :bound $ [] 0 1
                       fn (v d!)
-                        hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                        fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                         d! cursor $ assoc state :b v
                     comp-value
                       {} (:value c) (:position y-p) (:speed 0.6) (:color 0xccaaff) (:show-text? true)
                         :bound $ [] 0 20
                       fn (v d!)
-                        hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                        fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                         d! cursor $ assoc state :c v
                     sphere $ {} (:radius 1)
                       :position $ [] 0 0 0
@@ -266,7 +266,7 @@
                         :transparent true
                       :event $ {} $ :click
                         EventHandler :click $ fn (e d!)
-                          hint-fn $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                          fn-type $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                           on-change tab d!
                     text $ {}
                       :text $ str tab
@@ -302,7 +302,7 @@
                       :position $ [] 40 10 0
                       :bound $ [] 0 100
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :times v
                   comp-value
                     {} (:speed 0.05) (:color 0xccaaff) (:show-text? true) (:label |x)
@@ -312,7 +312,7 @@
                       :position $ [] 20 10 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ [] v
                         (last a) .unwrap
                   comp-value
@@ -323,7 +323,7 @@
                       :position $ [] 28 10 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ []
                           first a
                           , .unwrap
@@ -337,7 +337,7 @@
                       :position $ [] 30 20 0
                       :bound $ [] -20 20
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       let
                           length $ q-length q
                         d! cursor $ assoc state :a $ []
@@ -381,7 +381,7 @@
         'make-cube-plane $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn make-cube-plane (seed unit i)
             mapcat seed $ fn (j)
-              hint-fn $ Fn Number $ -> (List CubePoint)
+              fn-type $ Fn Number $ -> (List CubePoint)
               make-cube-row seed unit i j
           :examples $ []
           :schema $ quote $ Fn (List Number) Number Number
@@ -391,7 +391,7 @@
             let
                 seed $ range-around size
               mapcat seed $ fn (i)
-                hint-fn $ Fn Number $ -> (List CubePoint)
+                fn-type $ Fn Number $ -> (List CubePoint)
                 make-cube-plane seed unit i
           :examples $ []
           :schema $ quote $ Fn Number Number
@@ -520,9 +520,10 @@
                     args $ decode-map-as op-data $ Tuple (List Tag) (Map Tag app.comp.container/GridControlValue)
                   let[] (path state) args $ updater @*store path state
               true @*store
+            render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :js-ffi :state) (:open :decode)
+          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :io :js-ffi :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
@@ -536,7 +537,6 @@
                 init-renderer! canvas-el $ {} $ :background 0x110022
                 , &unit
             render-app!
-            add-watch! *store :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
             render-control!
             handle-control-events
@@ -561,8 +561,6 @@
                 hud-fn |error build-errors
                 do (hud-fn |ok~ nil) (clear-cache!)
                   when (mobile?) (clear-control-loop!) (handle-control-events)
-                  remove-watch! *store :changes
-                  add-watch! *store :changes $ fn (store prev) (render-app!)
                   render-app!
                   calcit.js/set! js/window.onkeydown handle-key-event
                   println "|Code updated."
