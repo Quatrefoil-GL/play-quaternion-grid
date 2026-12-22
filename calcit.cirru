@@ -3,53 +3,43 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |touch-control/ |pointed-prompt/ |quatrefoil/ |quaternion/ |js-ffi/
-      :type-slots $ {}
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'ControlBranch $ %{} 'CodeEntry (:doc |)
+        'ControlBranch $ %{} 'CodeEntry
           :code $ quote $ defstruct ControlBranch
             :cursor $ List Tag
             :data $ Map Tag GridControlValue
-          :examples $ []
           :schema $ quote StructDef
-        'ControlTree $ %{} 'CodeEntry (:doc |)
+        'ControlTree $ %{} 'CodeEntry
           :code $ quote $ defstruct ControlTree
             :children $ Map Tag ControlTree
             :data $ Option $ Map Tag GridControlValue
-          :examples $ []
           :schema $ quote StructDef
-        'CubePoint $ %{} 'CodeEntry (:doc |)
+        'CubePoint $ %{} 'CodeEntry
           :code $ quote $ defstruct CubePoint (:position quaternion.core/Quaternion) (:color Number)
-          :examples $ []
           :schema $ quote StructDef
-        'GridControlValue $ %{} 'CodeEntry (:doc |)
+        'GridControlValue $ %{} 'CodeEntry
           :code $ quote $ defunion GridControlValue Number Tag (List Number)
-          :examples $ []
           :schema $ quote UnionDef
-        'GridControls $ %{} 'CodeEntry (:doc |)
+        'GridControls $ %{} 'CodeEntry
           :code $ quote $ defstruct GridControls (:a Number) (:b Number) (:c Number)
-          :examples $ []
           :schema $ quote StructDef
         'MaterialValue $ %{} 'CodeEntry
           :doc "|本示例材质 Map 中的实际值域：种类 Tag、数值颜色/透明度、Bool 开关；不代表库的全部材质 API。"
           :code $ quote $ defunion MaterialValue Tag Number Bool
-          :examples $ []
           :schema $ quote UnionDef
         'SceneChild $ %{} 'CodeEntry (:doc "|本示例 join-children 使用的两种真实节点：Component 或 Shape。")
           :code $ quote $ defunion SceneChild quatrefoil.schema/Component quatrefoil.schema/Shape
-          :examples $ []
           :schema $ quote UnionDef
-        'VectorControls $ %{} 'CodeEntry (:doc |)
+        'VectorControls $ %{} 'CodeEntry
           :code $ quote $ defstruct VectorControls
             :a $ List Number
             :times Number
-          :examples $ []
           :schema $ quote StructDef
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (store)
             let
                 cursor $ []
@@ -88,9 +78,8 @@
                     :position $ [] 20 40 50
                   ; point-light $ {} (:color 0xffffff) (:intensity 5) (:distance 200)
                     :position $ [] 0 60 0
-          :examples $ []
           :schema $ quote $ Fn ControlTree (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
-        'comp-field-play $ %{} 'CodeEntry (:doc |)
+        'comp-field-play $ %{} 'CodeEntry
           :code $ quote $ defn comp-field-play (states)
             let
                 cursor $ :cursor states
@@ -165,9 +154,8 @@
                       sphere $ {} (:radius 0.8) (:width-segments 6) (:height-segments 6)
                         :position $ q-position $ rotate-times (:position p) q times
                         :material $ assoc material-object :color $ :color p
-          :examples $ []
           :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
-        'comp-grid-play $ %{} 'CodeEntry (:doc |)
+        'comp-grid-play $ %{} 'CodeEntry
           :code $ quote $ defn comp-grid-play (states)
             let
                 cursor $ :cursor states
@@ -248,9 +236,8 @@
                                   :position $ [] 0 0 0
                                   :scale $ [] 1 1 1
                                   :material $ assoc material-mesh-line :color $ hslx (* level 60) 50 60
-          :examples $ []
           :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
-        'comp-tabs $ %{} 'CodeEntry (:doc |)
+        'comp-tabs $ %{} 'CodeEntry
           :code $ quote $ defn comp-tabs (selected-tab on-change)
             quatrefoil.alias/create-element :group
               {} $ :position $ [] 0 0 0
@@ -274,12 +261,11 @@
                       :material $ {} (:kind :mesh-lambert) (:color 0xffffaa) (:opacity 1) (:transparent true)
                       :size 1.4
                       :depth 0.1
-          :examples $ []
           :schema $ quote $ Fn Tag
             Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
             -> quatrefoil.schema/Shape
             :features :js-ffi
-        'comp-trail-play $ %{} 'CodeEntry (:doc |)
+        'comp-trail-play $ %{} 'CodeEntry
           :code $ quote $ defn comp-trail-play (states)
             let
                 cursor $ :cursor states
@@ -359,44 +345,38 @@
                           :position $ [] 5 -10 0
                           :material $ merge material-mesh-line $ {}
                             :color $ :color p
-          :examples $ []
           :schema $ quote $ Fn ControlBranch (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
-        'empty-control-tree $ %{} 'CodeEntry (:doc |)
+        'empty-control-tree $ %{} 'CodeEntry
           :code $ quote $ def empty-control-tree
             ControlTree :children ({}) :data None
-          :examples $ []
           :schema $ quote ControlTree
         'join-children $ %{} 'CodeEntry (:doc "|保持左右顺序合并本示例的 Component/Shape 子节点，不接受任意非节点数据。")
           :code $ quote $ defn join-children (left right) (concat left right)
-          :examples $ []
           :schema $ quote $ Fn (List SceneChild) (List SceneChild)
             -> $ List SceneChild
-        'left-times $ %{} 'CodeEntry (:doc |)
+        'left-times $ %{} 'CodeEntry
           :code $ quote $ defn left-times (n m q q' v)
             if (<= n 0)
               if (<= m 0) v $ recur n (dec m) q q' $ &q* v q'
               recur (dec n) m q q' $ &q* q v
-          :examples $ []
           :schema $ quote $ Fn Number Number quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion (-> quaternion.core/Quaternion)
-        'make-cube-plane $ %{} 'CodeEntry (:doc |)
+        'make-cube-plane $ %{} 'CodeEntry
           :code $ quote $ defn make-cube-plane (seed unit i)
             mapcat seed $ fn (j)
               fn-type $ Fn Number $ -> (List CubePoint)
               make-cube-row seed unit i j
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number Number
             -> $ List CubePoint
-        'make-cube-points $ %{} 'CodeEntry (:doc |)
+        'make-cube-points $ %{} 'CodeEntry
           :code $ quote $ defn make-cube-points (size unit)
             let
                 seed $ range-around size
               mapcat seed $ fn (i)
                 fn-type $ Fn Number $ -> (List CubePoint)
                 make-cube-plane seed unit i
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ List CubePoint
-        'make-cube-row $ %{} 'CodeEntry (:doc |)
+        'make-cube-row $ %{} 'CodeEntry
           :code $ quote $ defn make-cube-row (seed unit i j)
             map seed $ fn (k)
               CubePoint :position
@@ -411,23 +391,19 @@
                   +
                     * (/ k 16) 100
                     , 70
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number Number Number
             -> $ List CubePoint
-        'material-line $ %{} 'CodeEntry (:doc |)
+        'material-line $ %{} 'CodeEntry
           :code $ quote $ def material-line
             {} (:kind :line-basic) (:color 0xaaaaff) (:opacity 0.9) (:transparent true)
-          :examples $ []
           :schema $ quote $ Map Tag MaterialValue
-        'material-mesh-line $ %{} 'CodeEntry (:doc |)
+        'material-mesh-line $ %{} 'CodeEntry
           :code $ quote $ def material-mesh-line
             {} (:kind :mesh-line) (:color 0xaaaaff) (:opacity 0.8) (:depthTest true) (:lineWidth 0.01) (:transparent true)
-          :examples $ []
           :schema $ quote $ Map Tag MaterialValue
-        'material-object $ %{} 'CodeEntry (:doc |)
+        'material-object $ %{} 'CodeEntry
           :code $ quote $ def material-object
             {} (:kind :mesh-lambert) (:color 0xafdff5) (:opacity 1) (:transparent false)
-          :examples $ []
           :schema $ quote $ Map Tag MaterialValue
         'q-position $ %{} 'CodeEntry
           :doc "|Extract xyz as a Calcit List for Quatrefoil positions and mesh-line points; q-to-js produces a JavaScript xyzw array, which is not the renderer data contract."
@@ -435,80 +411,70 @@
             match value $
               :quaternion scalar x y z
               [] x y z
-          :examples $ []
           :schema $ quote $ Fn quaternion.core/Quaternion
             -> $ Tuple Number Number Number
           :tests $ [] $ %{} 'TestEntry (:name |renderer-position-is-calcit-xyz-list)
             :code $ quote $ assert= ([] 1 2 3)
               q-position $ quaternion 0 1 2 3
-        'range-around $ %{} 'CodeEntry (:doc |)
+        'range-around $ %{} 'CodeEntry
           :code $ quote $ defn range-around (n)
             range (negate n) (inc n)
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List Number
-        'read-control-branch $ %{} 'CodeEntry (:doc |)
+        'read-control-branch $ %{} 'CodeEntry
           :code $ quote $ defn read-control-branch (store branch defaults)
             let
                 child $ .unwrap-or
                   get (:children store) branch
                   , empty-control-tree
               ControlBranch :cursor ([] branch) :data $ .unwrap-or (:data child) defaults
-          :examples $ []
           :schema $ quote $ Fn ControlTree Tag (Map Tag GridControlValue) (-> ControlBranch)
-        'rotate-times $ %{} 'CodeEntry (:doc |)
+        'rotate-times $ %{} 'CodeEntry
           :code $ quote $ defn rotate-times (start q times)
             if (<= times 0) start $ rotate-times (&q* start q) q $ dec times
-          :examples $ []
           :schema $ quote $ Fn quaternion.core/Quaternion quaternion.core/Quaternion Number (-> quaternion.core/Quaternion)
-        'rotation-trail $ %{} 'CodeEntry (:doc |)
+        'rotation-trail $ %{} 'CodeEntry
           :code $ quote $ defn rotation-trail (start q times)
             rotation-trail-loop ([] start) start q times
-          :examples $ []
           :schema $ quote $ Fn quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List quaternion.core/Quaternion
-        'rotation-trail-loop $ %{} 'CodeEntry (:doc |)
+        'rotation-trail-loop $ %{} 'CodeEntry
           :code $ quote $ defn rotation-trail-loop (acc curr q times)
             if (<= times 0) acc $ let
                 next $ &q* curr q
               rotation-trail-loop (conj acc next) next q $ dec times
-          :examples $ []
           :schema $ quote $ Fn (List quaternion.core/Quaternion) quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List quaternion.core/Quaternion
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text spline mesh-line
-            quatrefoil.core :refer $ defcomp hslx
-            quatrefoil.comp.control :refer $ comp-value comp-value-2d
-            quaternion.core :refer $ &q* q* q-length quaternion
-            quatrefoil.schema :refer $ EventHandler
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text spline mesh-line
+          quatrefoil.core :refer $ defcomp hslx
+          quatrefoil.comp.control :refer $ comp-value comp-value-2d
+          quaternion.core :refer $ &q* q* q-length quaternion
+          quatrefoil.schema :refer $ EventHandler
     'app.config $ %{} 'FileEntry
       :defs $ {} $ 'dev?
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $
               get-env |mode
               , .unwrap-or |release
-          :examples $ []
           :schema $ quote Bool
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*store $ %{} 'CodeEntry (:doc |)
+        '*store $ %{} 'CodeEntry
           :code $ quote $ defref *store app.comp.container/empty-control-tree
-          :examples $ []
           :schema $ quote $ Ref app.comp.container/ControlTree
-        'MobileDetectHost $ %{} 'CodeEntry (:doc |)
+        'MobileDetectHost $ %{} 'CodeEntry
           :code $ quote $ deftrait MobileDetectHost
             .mobile? $ Fn app.main/MobileDetectHost $ -> (JsNullish String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} $ :mobile? |mobile
           :schema $ quote Trait
           :tags $ #{} :ffi :js-host
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op op-data)
             reset! *store $ cond
                 list? op
@@ -522,9 +488,8 @@
               true @*store
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :io :js-ffi :state) (:open :decode)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
             (js-cast inject_tree_methods (Fn (-> Unit)))
@@ -543,16 +508,14 @@
             init-controls!
             println "|App started!"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mobile? $ %{} 'CodeEntry (:doc |)
+        'mobile? $ %{} 'CodeEntry
           :code $ quote $ defn mobile? ()
             let
                 detector $ js-cast (calcit.js/new mobile-detect js/window.navigator.userAgent) 'app.main/MobileDetectHost
               js-present? $ detector .mobile?
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             let
                 hud-fn $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
@@ -565,31 +528,28 @@
                   calcit.js/set! js/window.onkeydown handle-key-event
                   println "|Code updated."
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! () (; println "|Render app:")
             render-canvas! (comp-container @*store) dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-controls! init-renderer! handle-key-event handle-control-events
-            quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
-            app.comp.container :refer $ comp-container
-            |three :as THREE
-            touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
-            |mobile-detect :default mobile-detect
-            |bottom-tip :default hud!
-            |./calcit.build-errors :default build-errors
-            app.config :refer $ dev?
-            js-ffi.browser :refer $ viewport-width viewport-height query-selector
-            app.updater :refer $ updater
-            |@quatrefoil/utils :refer $ inject_tree_methods
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-controls! init-renderer! handle-key-event handle-control-events
+          quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
+          app.comp.container :refer $ comp-container
+          |three :as THREE
+          touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
+          |mobile-detect :default mobile-detect
+          |bottom-tip :default hud!
+          |./calcit.build-errors :default build-errors
+          app.config :refer $ dev?
+          js-ffi.browser :refer $ viewport-width viewport-height query-selector
+          app.updater :refer $ updater
+          |@quatrefoil/utils :refer $ inject_tree_methods
     'app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn updater (store path state)
             match (first path)
               (:none)
@@ -599,7 +559,6 @@
                     children $ :children store
                     child $ .unwrap-or (get children key) app.comp.container/empty-control-tree
                   assoc store :children $ assoc children key $ updater child (rest path) state
-          :examples $ []
           :schema $ quote $ Fn app.comp.container/ControlTree (List Tag) (Map Tag app.comp.container/GridControlValue) (-> app.comp.container/ControlTree)
           :tests $ [] $ %{} 'TestEntry (:name |preserves-root-and-nested-controls)
             :code $ quote $ let
@@ -625,5 +584,5 @@
                 Some $ {} $ :a ([] 2 3)
                 :data extra
               assert= defaults $ :data $ app.comp.container/read-control-branch final-tree :field-play defaults
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater
