@@ -3,8 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :modules $ [] |touch-control/ |pointed-prompt/ |quatrefoil/ |quaternion/ |js-ffi/
+    {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :browser)
+      :modules $ [] |touch-control/
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
@@ -45,9 +45,10 @@
                 cursor $ []
                 state $ .unwrap-or (:data store)
                   {} $ :tab :field
-                tab $ decode-map-as
-                  .unwrap $ get state :tab
-                  , 'Tag
+                tab $ match (get state :tab)
+                  (:some v)
+                    decode-map-as v $ quote Tag
+                  (:none) :field
                 scaled 0.02
               scene ({})
                 group
@@ -88,8 +89,8 @@
                 a $ :a controls
                 times $ floor $ :times controls
                 q $ quaternion
-                  .unwrap $ nth a 1
-                  .unwrap $ nth a 0
+                  .unwrap-or (nth a 1) 0
+                  .unwrap-or (nth a 0) 0
                   , 0 0
               group ({})
                 point-light $ {} (:color 0xffff55) (:intensity 2) (:distance 200)
@@ -106,34 +107,28 @@
                       d! cursor $ assoc state :times v
                   comp-value
                     {} (:speed 0.05) (:color 0xccaaff) (:show-text? true) (:label |x)
-                      :value $
-                        first a
-                        , .unwrap
+                      :value $ .unwrap-or (first a) 0
                       :position $ [] 20 10 0
                       :bound $ [] -20 20
                     fn (v d!)
                       fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ [] v
-                        (last a) .unwrap
+                        .unwrap-or (last a) 0
                   comp-value
                     {} (:speed 0.05) (:color 0xccaaff) (:show-text? true) (:label |w)
-                      :value $
-                        last a
-                        , .unwrap
+                      :value $ .unwrap-or (last a) 0
                       :position $ [] 28 10 0
                       :bound $ [] -20 20
                     fn (v d!)
                       fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ []
-                          first a
-                          , .unwrap
+                        .unwrap-or (first a) 0
                         , v
                   comp-value
                     {} (:speed 0.02) (:color 0xccaaff) (:show-text? true) (:label |angle)
                       :value $ js-ffi.contract/expect-number |Math.atan2 $ js/Math.atan2
-                          nth a 1
-                          , .unwrap
-                        (nth a 0) .unwrap
+                        .unwrap-or (nth a 1) 0
+                        .unwrap-or (nth a 0) 0
                       :position $ [] 30 20 0
                       :bound $ [] -20 20
                     fn (v d!)
@@ -274,8 +269,8 @@
                 a $ :a controls
                 times $ floor $ :times controls
                 q $ quaternion
-                  .unwrap $ nth a 1
-                  .unwrap $ nth a 0
+                  .unwrap-or (nth a 1) 0
+                  .unwrap-or (nth a 0) 0
                   , 0 0
               group ({})
                 point-light $ {} (:color 0xffff55) (:intensity 2) (:distance 200)
@@ -292,34 +287,28 @@
                       d! cursor $ assoc state :times v
                   comp-value
                     {} (:speed 0.05) (:color 0xccaaff) (:show-text? true) (:label |x)
-                      :value $
-                        first a
-                        , .unwrap
+                      :value $ .unwrap-or (first a) 0
                       :position $ [] 20 10 0
                       :bound $ [] -20 20
                     fn (v d!)
                       fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ [] v
-                        (last a) .unwrap
+                        .unwrap-or (last a) 0
                   comp-value
                     {} (:speed 0.05) (:color 0xccaaff) (:show-text? true) (:label |w)
-                      :value $
-                        last a
-                        , .unwrap
+                      :value $ .unwrap-or (last a) 0
                       :position $ [] 28 10 0
                       :bound $ [] -20 20
                     fn (v d!)
                       fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :a $ []
-                          first a
-                          , .unwrap
+                        .unwrap-or (first a) 0
                         , v
                   comp-value
                     {} (:speed 0.02) (:color 0xccaaff) (:show-text? true) (:label |angle)
                       :value $ js-ffi.contract/expect-number |Math.atan2 $ js/Math.atan2
-                          nth a 1
-                          , .unwrap
-                        (nth a 0) .unwrap
+                        .unwrap-or (nth a 1) 0
+                        .unwrap-or (nth a 0) 0
                       :position $ [] 30 20 0
                       :bound $ [] -20 20
                     fn (v d!)
@@ -522,7 +511,7 @@
               if
                 not $ js-nullish? build-errors
                 hud-fn |error build-errors
-                do (hud-fn |ok~ nil) (clear-cache!)
+                do (hud-fn |ok~ js/null) (clear-cache!)
                   when (mobile?) (clear-control-loop!) (handle-control-events)
                   render-app!
                   calcit.js/set! js/window.onkeydown handle-key-event
